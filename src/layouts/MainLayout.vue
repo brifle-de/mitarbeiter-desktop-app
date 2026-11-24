@@ -22,11 +22,13 @@ import AppSidebar from 'components/shell/AppSidebar.vue';
 import SettingsNav from 'components/shell/SettingsNav.vue';
 import { useEncryptedStore } from 'src/stores/encrypted-store';
 import { useBrifleStore } from 'src/stores/brifle-store';
+import { useSessionStore } from 'src/stores/session-store';
 
 const route = useRoute();
 const router = useRouter();
 const encryptedStore = useEncryptedStore();
 const brifleStore = useBrifleStore();
+const sessionStore = useSessionStore();
 
 const section = computed(() => route.matched.find((r) => typeof r.meta.section === 'string')?.meta.section);
 
@@ -34,6 +36,8 @@ const section = computed(() => route.matched.find((r) => typeof r.meta.section =
 function seal() {
   void window.brifleApi.closeAllSessions();
   brifleStore.$reset();
+  // forget the selected account too, otherwise the title bar keeps showing it after unlocking
+  sessionStore.$reset();
   encryptedStore.sealData();
   void router.push('/unseal');
 }
