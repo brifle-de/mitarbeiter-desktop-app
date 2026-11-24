@@ -1,7 +1,8 @@
 <template>
   <UpdateBanner class="w-full" />
   <BrandLogo />
-  <form class="ma-card w-full gap-4 p-8" @submit.prevent="unsealApp()">
+  <form class="ma-card relative mt-6 w-full gap-4 p-8" @submit.prevent="unsealApp()">
+    <Pigeon motif="security-key" :size="96" class="absolute -top-[60px] right-6" />
     <div class="flex items-center gap-3">
       <IconBadge :icon="Lock" :size="40" round />
       <h1 class="ma-title-l">{{ t('ui.access.unlock.title') }}</h1>
@@ -25,6 +26,7 @@ import { ChevronRight, Lock } from 'lucide-vue-next';
 import Button from 'openvue/button';
 import Password from 'openvue/password';
 import FormField from 'components/ui/FormField.vue';
+import Pigeon from 'components/ui/Pigeon.vue';
 import IconBadge from 'components/ui/IconBadge.vue';
 import UpdateBanner from 'components/ui/UpdateBanner.vue';
 import BrandLogo from './BrandLogo.vue';

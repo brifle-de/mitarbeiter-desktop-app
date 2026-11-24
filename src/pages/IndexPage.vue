@@ -1,6 +1,6 @@
 <template>
   <div class="flex flex-col gap-6 overflow-auto px-8 py-7">
-    <PageHeader :title="t('ui.home.title')" :subtitle="subtitle" />
+    <PageHeader :title="t('ui.home.title')" :subtitle="subtitle" pigeon="digital-post" />
     <UpdateBanner />
 
     <div class="grid grid-cols-2 gap-4 xl:grid-cols-4">

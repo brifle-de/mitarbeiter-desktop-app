@@ -57,7 +57,8 @@ e.g. `import { Send } from 'lucide-vue-next'` → `<Send :size="18" />`.
 | `q-toolbar` | `<div class="flex items-center gap-2">` | – |
 | file inputs, drag & drop | `components/ui/FileDrop.vue` (emits `files`) | MA/Dateiablage |
 | home tiles / KPIs | `components/ui/ActionTile.vue`, `components/ui/KpiCard.vue` | MA/Kachel, MA/Kennzahl |
-| empty lists | `components/ui/EmptyState.vue` | – |
+| empty lists | `components/ui/EmptyState.vue` (`icon` or `pigeon`) | – |
+| illustrations | `components/ui/Pigeon.vue` (`motif`, `size`); `PageHeader` `pigeon` prop. CD rule: at most one pigeon per screen | MA/Taube |
 | update banner | `components/ui/UpdateBanner.vue` | MA/Update-Banner |
 
 ### Plugins and helpers

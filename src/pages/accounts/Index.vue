@@ -1,7 +1,8 @@
 <template>
   <!-- A3 Konto wählen -->
   <div class="my-auto flex w-full max-w-[720px] flex-col gap-5 py-6">
-    <div class="flex flex-col gap-2">
+    <div class="relative flex flex-col gap-2">
+      <Pigeon v-if="availableAccounts.length > 0" motif="hello" :size="120" class="absolute -top-[72px] right-0" />
       <h1 class="ma-title-xl">{{ t('ui.access.accounts.title') }}</h1>
       <p class="text-ink-muted">{{ t('ui.access.accounts.subtitle') }}</p>
     </div>
@@ -26,7 +27,7 @@
       </li>
     </ul>
     <section v-else class="ma-card">
-      <EmptyState :icon="UserPlus" :title="t('ui.access.accounts.emptyTitle')" :text="t('ui.access.accounts.emptyText')" />
+      <EmptyState pigeon="hello" :title="t('ui.access.accounts.emptyTitle')" :text="t('ui.access.accounts.emptyText')" />
     </section>
 
     <div class="flex items-center gap-2">
@@ -44,10 +45,11 @@
 import { computed, ref } from 'vue';
 import { useRouter } from 'vue-router';
 import { useI18n } from 'vue-i18n';
-import { ChevronRight, Plus, Upload, UserPlus } from 'lucide-vue-next';
+import { ChevronRight, Plus, Upload } from 'lucide-vue-next';
 import Button from 'openvue/button';
 import ProgressSpinner from 'openvue/progressspinner';
 import EmptyState from 'components/ui/EmptyState.vue';
+import Pigeon from 'components/ui/Pigeon.vue';
 import StatusTag, { type StatusType } from 'components/ui/StatusTag.vue';
 import { useEncryptedStore } from 'src/stores/encrypted-store';
 import { useSessionStore } from 'src/stores/session-store';

@@ -5,7 +5,7 @@
     <section v-else class="ma-card max-w-[760px]">
       <SftpConnectionList :model-value="account.sftpData ?? []" @update:model-value="save">
         <template #empty>
-          <EmptyState :icon="Server" :title="t('ui.settings.connections.emptyTitle')" :text="t('ui.settings.connections.emptyText')" />
+          <EmptyState pigeon="no-signal" :title="t('ui.settings.connections.emptyTitle')" :text="t('ui.settings.connections.emptyText')" />
         </template>
       </SftpConnectionList>
       <Message severity="info" class="mt-2">{{ t('ui.settings.connections.note') }}</Message>
@@ -16,7 +16,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { Server } from 'lucide-vue-next';
+
 import Message from 'openvue/message';
 import PageHeader from 'components/shell/PageHeader.vue';
 import EmptyState from 'components/ui/EmptyState.vue';

@@ -33,7 +33,13 @@
     />
 
     <!-- MA/Dialog: last confirmation before sending -->
-    <Dialog v-model:visible="confirmOpen" modal :header="t('ui.send.confirm.title')" :style="{ width: '520px', maxWidth: '92vw' }">
+    <Dialog v-model:visible="confirmOpen" modal :style="{ width: '520px', maxWidth: '92vw' }">
+      <template #header>
+        <div class="relative flex-1">
+          <Pigeon motif="letterbox" :size="112" class="absolute -top-[106px] right-6" />
+          <span class="p-dialog-title">{{ t('ui.send.confirm.title') }}</span>
+        </div>
+      </template>
       <div class="flex flex-col gap-3">
         <p>{{ t('ui.send.confirm.text', { count: state.receivers.length, subject: state.subject }) }}</p>
         <ul class="flex flex-col gap-1.5">
@@ -73,6 +79,7 @@ import Message from 'openvue/message';
 import ProgressSpinner from 'openvue/progressspinner';
 import { useConfirm } from 'openvue/useconfirm';
 import PageHeader from 'components/shell/PageHeader.vue';
+import Pigeon from 'components/ui/Pigeon.vue';
 import StepsHeader from 'components/ui/StepsHeader.vue';
 import WizardFooter from 'components/ui/WizardFooter.vue';
 import StatusTag from 'components/ui/StatusTag.vue';

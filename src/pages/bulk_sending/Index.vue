@@ -1,6 +1,6 @@
 <template>
   <div class="flex flex-col gap-6 overflow-auto px-8 py-7">
-    <PageHeader :path="t('ui.bulk.path')" :title="t('ui.bulk.index.title')" :subtitle="t('ui.bulk.index.subtitle')" />
+    <PageHeader :path="t('ui.bulk.path')" :title="t('ui.bulk.index.title')" :subtitle="t('ui.bulk.index.subtitle')" pigeon="archive" />
     <div class="grid grid-cols-2 gap-6">
       <section class="ma-card">
         <IconBadge :icon="Layers" />

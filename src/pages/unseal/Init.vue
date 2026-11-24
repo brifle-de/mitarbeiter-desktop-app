@@ -1,6 +1,7 @@
 <template>
   <BrandLogo />
-  <form class="ma-card w-full gap-4 p-8" @submit.prevent="initApp()">
+  <form class="ma-card relative mt-6 w-full gap-4 p-8" @submit.prevent="initApp()">
+    <Pigeon motif="hello" :size="96" class="absolute -top-[60px] right-6" />
     <h1 class="ma-title-l">{{ t('ui.access.init.title') }}</h1>
     <p class="text-ink-muted">{{ t('ui.access.init.text') }}</p>
     <FormField :label="t('ui.access.password')" for-id="init-password" :hint="passwordHint">
@@ -26,6 +27,7 @@ import { Check } from 'lucide-vue-next';
 import Button from 'openvue/button';
 import Password from 'openvue/password';
 import FormField from 'components/ui/FormField.vue';
+import Pigeon from 'components/ui/Pigeon.vue';
 import BrandLogo from './BrandLogo.vue';
 import { useEncryptedStore } from '@src/stores/encrypted-store';
 import { useNotify } from 'src/composables/useNotify';

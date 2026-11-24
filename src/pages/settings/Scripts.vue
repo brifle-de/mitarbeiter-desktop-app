@@ -30,7 +30,7 @@
             </button>
           </li>
         </ul>
-        <EmptyState v-else :icon="Code" :title="t('ui.settings.scripts.emptyTitle')" :text="t('ui.settings.scripts.emptyText')" />
+        <EmptyState v-else pigeon="thinking" :title="t('ui.settings.scripts.emptyTitle')" :text="t('ui.settings.scripts.emptyText')" />
       </section>
 
       <ScriptViewer v-if="selected" :script-environment="selected.env" :script-name="selected.name" />

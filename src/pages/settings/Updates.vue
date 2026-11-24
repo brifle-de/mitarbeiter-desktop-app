@@ -1,6 +1,6 @@
 <template>
   <div class="flex flex-col gap-6 overflow-auto px-8 py-7">
-    <PageHeader :path="t('ui.settings.path')" :title="t('ui.settings.updates.title')" :subtitle="t('ui.settings.updates.subtitle')" />
+    <PageHeader :path="t('ui.settings.path')" :title="t('ui.settings.updates.title')" :subtitle="t('ui.settings.updates.subtitle')" pigeon="new-device" :pigeon-size="88" />
     <div class="grid grid-cols-2 gap-6">
       <section class="ma-card">
         <h2 class="ma-title-m">{{ t('ui.settings.updates.version') }}</h2>
