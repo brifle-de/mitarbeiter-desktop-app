@@ -7,6 +7,7 @@
   "type": "module",
   "private": true,
   "scripts": {
+    "postinstall": "install-electron",
     "lint": "eslint -c ./eslint.config.js \"./src*/**/*.{ts,js,cjs,mjs,vue}\"",
     "test": "echo \"See package.json => scripts for available tests.\" && exit 0",
     "dev": "electron-vite dev",

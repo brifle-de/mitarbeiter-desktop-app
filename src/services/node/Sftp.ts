@@ -1,4 +1,4 @@
-import { SftpConnection, SftpLsDirResponse } from "app/src-electron/service/SftpConnector";
+import type { SftpConnection, SftpLsDirResponse } from "app/src-electron/service/SftpConnector";
 
 export default class Sftp {
   
