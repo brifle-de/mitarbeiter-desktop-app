@@ -31,6 +31,14 @@ export const useBrifleStore = defineStore('brifle-store', {
                 return apiId;
             });
         },
+        /** drop the cached session id, e.g. when the main process no longer knows it */
+        forgetApi(apiKey: string, endpoint: string) {
+            void window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(apiKey + endpoint)).then((hash) => {
+                const hashHex = Array.from(new Uint8Array(hash)).map(b => ('00' + b.toString(16)).slice(-2)).join('');
+                this.apiIds.delete(hashHex);
+                this.apiHasAuthenticated.delete(hashHex);
+            });
+        },
         async authenticate(apiKey: string, endpoint: string) : Promise<void> {
             // compute hash over apiKey and endpoint
             const sourceBytes = new TextEncoder().encode(apiKey + endpoint);

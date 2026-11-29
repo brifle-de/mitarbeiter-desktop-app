@@ -25,9 +25,21 @@ describe('SDK error handling', () => {
   it('keeps a body that is not JSON as the message', async () => {
     const res = await axios
       .post('http://localhost/preview', {}, { responseType: 'arraybuffer', adapter: failWith('Bad Gateway') })
+      .then((r) => ApiResponse.success(r.data))
       .catch((e: AxiosError) => ApiResponse.errorAxios(e));
     expect(res.error?.message).toBe('Bad Gateway');
     expect(res.error?.status).toBe(422);
+  });
+
+  it('turns an empty or HTML error body into a message, so errorAxios does not throw (endless login retries)', async () => {
+    for (const [body, expected] of [['', 'Unprocessable'], ['<html><body><h1>404 Not Found</h1></body></html>', '404 Not Found']] as const) {
+      const res = await axios
+        .post('http://localhost/login', {}, { adapter: failWith(body) })
+        .then((r) => ApiResponse.success(r.data))
+        .catch((e: AxiosError) => ApiResponse.errorAxios(e));
+      expect(res.isError).toBe(true);
+      expect(res.error?.message).toBe(expected);
+    }
   });
 
   it('passError hands an SDK error on and lets a success through', () => {

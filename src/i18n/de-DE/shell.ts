@@ -38,6 +38,9 @@ export default {
   },
   account: {
     switch: 'Konto wechseln',
+    manage: 'Konten verwalten',
+    connecting: 'Verbinde …',
+    loginFailed: 'Anmeldung mit „{name}“ fehlgeschlagen',
     environment: { production: 'Produktion', sandbox: 'Sandbox', internal: 'Interner Test', development: 'Entwicklung' },
   },
   notFound: { title: 'Seite nicht gefunden', text: 'Diese Seite gibt es nicht (mehr).', home: 'Zur Startseite' },

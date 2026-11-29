@@ -212,11 +212,14 @@ export default class BrifleRoutes{
                 isSuccess: res.isSuccess,
                 isError: res.isError,
             }
-        }).catch((err) => {
+        }).catch((err: unknown) => {
+            const message = err instanceof Error ? err.message : String(err)
             LogService.writeLog({
                 level: LogLevel.ERROR,
-                message: 'Error in API call: ' + err.message,
+                message: 'Error in API call: ' + message,
             });
+            // answer with an error instead of undefined, so the UI can show the reason
+            return { data: undefined, error: { code: 50000, message, status: 500 }, isSuccess: false, isError: true }
         });
     }
 
