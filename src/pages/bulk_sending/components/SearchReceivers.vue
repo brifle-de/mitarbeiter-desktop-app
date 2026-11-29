@@ -140,7 +140,7 @@ export default defineComponent({
             return Promise.all(
                 checkForIds
                 .sort() // keep consistent order
-                .map(id => {
+                .map(async (id) => {
                 const preparedId = this.ignoreLeadingZeros(id);
                 // check if the id is in the receiverIdMap
                 Logger.debug("Checking ID: " + preparedId);

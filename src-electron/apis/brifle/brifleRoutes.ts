@@ -1,6 +1,6 @@
 
 import {  ipcMain } from 'electron'
-import { ApiV1, CreateSignatureReferenceRequest, CreateSignatureReferenceResponse, ErrorResponse, InboxFilter, LoginRequest, OutboxFilter, ParsedAddressResponse, PreviewPaperMailRequest, ReceiverRequest, SendContentRequest } from '@brifle/brifle-sdk'
+import { ApiV1, CreateSignatureReferenceRequest, CreateSignatureReferenceResponse, InboxFilter, LoginRequest, OutboxFilter, ParsedAddressResponse, PreviewPaperMailRequest, ReceiverRequest, SendContentRequest } from '@brifle/brifle-sdk'
 import { ApiResponse } from '@brifle/brifle-sdk'
 import LogService from 'app/src-electron/service/LogService'
 import { LogLevel } from 'app/src-electron/log/types'
@@ -133,7 +133,7 @@ export default class BrifleRoutes{
             })
             .catch(err => {
                 console.error('Error creating signature reference:', err);
-                return ApiResponse.error(err.data as unknown as ErrorResponse);
+                return ApiResponse.error(err.data);
             });
             return await this.castToResponse(response)
         })
@@ -172,7 +172,7 @@ export default class BrifleRoutes{
             })
             .catch(err => {
                 console.error('Error previewing paper mail:', err);
-                return ApiResponse.error(err.data as unknown as ErrorResponse);
+                return ApiResponse.error(err.data);
             })
             return await this.castToResponse(response)
         })
@@ -186,7 +186,7 @@ export default class BrifleRoutes{
             })
             .catch(err => {
                 console.error('Error parsing postal address:', err);
-                return ApiResponse.error(err.data as unknown as ErrorResponse);
+                return ApiResponse.error(err.data);
             })
             return await this.castToResponse(response)
         })

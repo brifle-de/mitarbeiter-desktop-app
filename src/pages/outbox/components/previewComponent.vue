@@ -116,7 +116,7 @@ async function loadPreview() {
   try {
     const res = await BrifleApi.content().previewPaperMail(props.apiId, props.tenantId, previewReq);
     if (res.isSuccess && res.data) {
-      paperMailPreview.value = { type: 'application/pdf', content: res.data as unknown as string };
+      paperMailPreview.value = { type: 'application/pdf', content: res.data };
     } else {
       console.error('Fehler beim Laden der Vorschau:', res.error);
     }
