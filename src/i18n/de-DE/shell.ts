@@ -41,4 +41,11 @@ export default {
     environment: { production: 'Produktion', sandbox: 'Sandbox', internal: 'Interner Test', development: 'Entwicklung' },
   },
   notFound: { title: 'Seite nicht gefunden', text: 'Diese Seite gibt es nicht (mehr).', home: 'Zur Startseite' },
+  toasts: {
+    closeAll: 'Alle schließen ({count})',
+    copyLog: 'Fehlerprotokoll kopieren',
+    copied: 'Fehlerprotokoll kopiert',
+    copyFailed: 'Kopieren nicht möglich',
+    logHeader: 'Brifle Business {version}, Fehlerprotokoll vom {date}',
+  },
 } as const;

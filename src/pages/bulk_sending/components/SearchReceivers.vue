@@ -182,10 +182,10 @@ export default defineComponent({
         /** One toast per kind of problem instead of one per ID (a large import made dozens that covered the footer). */
         notifyCheckProblems(problems: { missing: Set<string>, failed: Set<string> }) {
             if (problems.missing.size > 0) {
-                this.notify.error(this.t('ui.bulk.errors.noReceiverForIds', { count: problems.missing.size }, problems.missing.size), { detail: formatIdList(problems.missing) });
+                this.notify.error(this.t('ui.bulk.errors.noReceiverForIds', { count: problems.missing.size }, problems.missing.size), { detail: formatIdList(problems.missing), copyText: `${this.t('ui.bulk.errors.noReceiverForIds', { count: problems.missing.size }, problems.missing.size)}: ${[...problems.missing].join(', ')}` });
             }
             if (problems.failed.size > 0) {
-                this.notify.error(this.t('ui.bulk.errors.checkReceiverIds', { count: problems.failed.size }, problems.failed.size), { detail: formatIdList(problems.failed) });
+                this.notify.error(this.t('ui.bulk.errors.checkReceiverIds', { count: problems.failed.size }, problems.failed.size), { detail: formatIdList(problems.failed), copyText: `${this.t('ui.bulk.errors.checkReceiverIds', { count: problems.failed.size }, problems.failed.size)}: ${[...problems.failed].join(', ')}` });
             }
         },
         ignoreLeadingZeros(id: string) : string {
