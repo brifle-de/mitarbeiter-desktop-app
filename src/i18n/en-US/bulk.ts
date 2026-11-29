@@ -94,8 +94,8 @@ export default {
     parserNotFound: 'The selected parser was not found',
     checkReceiver: 'Error checking the receiver',
     checkReceivers: 'Error checking the receivers',
-    checkReceiverId: 'Error checking the receiver with ID {id}',
-    noReceiverForId: 'No receiver found for ID {id}',
+    checkReceiverIds: 'One receiver could not be checked | {count} receivers could not be checked',
+    noReceiverForIds: 'No receiver found for 1 ID | No receiver found for {count} IDs',
   },
 
   custom: {

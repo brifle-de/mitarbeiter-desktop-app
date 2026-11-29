@@ -23,10 +23,10 @@
             </span>
             <StatusTag :type="checkTag(receiver).type" :label="checkTag(receiver).label" />
             <Button
-              v-tooltip.top="t('ui.send.receiver.remove')" text rounded size="small" severity="danger" :aria-label="t('ui.send.receiver.remove')" :disabled="state.readonly"
+              v-tooltip.top="t('ui.send.receiver.remove')" text rounded severity="danger" :aria-label="t('ui.send.receiver.remove')" :disabled="state.readonly"
               @click="state.receivers.splice(index, 1); expanded.clear()"
             >
-              <template #icon><Trash2 :size="16" /></template>
+              <template #icon><Trash2 :size="18" /></template>
             </Button>
           </div>
           <dl v-if="expanded.has(index)" class="grid grid-cols-[130px_minmax(0,1fr)] gap-x-3 gap-y-1.5 border-t border-line px-4 py-3">

@@ -138,3 +138,22 @@
   .app-drag { -webkit-app-region: drag; }
   .app-no-drag { -webkit-app-region: no-drag; }
 }
+
+/* MA/Button Weiter: the step forward in every wizard is the light green (Highlight),
+   so it never looks disabled next to the muted brand green in dark mode. Unlayered,
+   because the OpenVue button styles are unlayered too. The disabled state keeps the
+   faded primary look on purpose. */
+.p-button.ma-btn-next:not(:disabled) {
+  background: var(--bg-highlight);
+  border-color: var(--bg-highlight);
+  color: var(--text-auf-highlight);
+}
+.p-button.ma-btn-next:not(:disabled):hover {
+  background: color-mix(in srgb, var(--bg-highlight) 88%, #000);
+  border-color: color-mix(in srgb, var(--bg-highlight) 88%, #000);
+  color: var(--text-auf-highlight);
+}
+.p-button.ma-btn-next:not(:disabled):active {
+  background: color-mix(in srgb, var(--bg-highlight) 78%, #000);
+  border-color: color-mix(in srgb, var(--bg-highlight) 78%, #000);
+}
