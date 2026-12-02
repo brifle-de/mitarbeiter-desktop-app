@@ -91,17 +91,18 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p out
+          # not out/: electron-vite writes its compiled main/preload/renderer there
+          mkdir -p release-assets
           shopt -s nullglob
           for f in dist/electron/Packaged/*.{exe,blockmap,AppImage,deb,dmg,zip} dist/electron/Packaged/latest*.yml; do
-            cp "$f" out/
+            cp "$f" release-assets/
           done
-          ls -la out
-          [[ -n "$(ls out)" ]] || { echo "::error::no installers were built"; exit 1; }
+          ls -la release-assets
+          [[ -n "$(ls release-assets)" ]] || { echo "::error::no installers were built"; exit 1; }
 
       - uses: actions/upload-artifact@v4
         with:
           name: dist-${{ matrix.os }}
-          path: out/*
+          path: release-assets/*
           if-no-files-found: error
           retention-days: 14
