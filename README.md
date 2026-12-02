@@ -40,6 +40,9 @@ npm run build          # bundles main, preload and renderer into out/
 npm run build:linux    # installers into dist/electron/Packaged (also build:win, build:mac)
 ```
 
+`npm ci` also downloads the Electron binary (`postinstall`: Electron 45 no longer does this on its own).
+If `npm run dev` stops with `Error: Electron uninstall`, the download failed: run `npx install-electron`.
+
 Installer settings (app id, targets, signing) are in `electron-builder.yml`.
 
 ## Releases and updates

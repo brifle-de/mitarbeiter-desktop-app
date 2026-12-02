@@ -25,6 +25,11 @@ jobs:
 
       - run: npm ci
 
+      # Only what ships in the installer (dependencies) blocks; findings in
+      # build and test tools are listed by `npm audit` but don't fail CI.
+      - name: Audit shipped dependencies
+        run: npm audit --omit=dev --audit-level=high
+
       - name: Lint
         run: npm run lint
 

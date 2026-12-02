@@ -170,7 +170,9 @@ jobs:
         run: |
           set -euo pipefail
           ls -la out
-          gh release create "$TAG" out/* --verify-tag --prerelease --latest=false --generate-notes --title "$TAG"
+          # files only: a folder in the artifact must not break the upload
+          mapfile -t FILES < <(find out -maxdepth 1 -type f | sort)
+          gh release create "$TAG" "${FILES[@]}" --verify-tag --prerelease --latest=false --generate-notes --title "$TAG"
           {
             echo "### $TAG (prerelease, Testkanal)"
             ls out | sed 's/^/- /'

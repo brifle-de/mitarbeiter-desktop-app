@@ -8,7 +8,7 @@
     <Button v-if="backLabel" severity="secondary" outlined :label="backLabel" @click="emit('back')">
       <template #icon><ChevronLeft :size="18" /></template>
     </Button>
-    <Button :label="nextLabel" :disabled="nextDisabled" :loading="loading" @click="emit('next')">
+    <Button class="ma-btn-next" :label="nextLabel" :disabled="nextDisabled" :loading="loading" @click="emit('next')">
       <template #icon><component :is="nextIcon ?? ChevronRight" :size="18" /></template>
     </Button>
   </footer>

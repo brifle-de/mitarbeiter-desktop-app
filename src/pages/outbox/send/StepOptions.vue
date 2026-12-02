@@ -95,8 +95,8 @@
               <span class="ma-text-strong break-words">{{ field.fieldName }}</span>
               <span class="ma-small text-ink-muted">{{ field.purpose }} · {{ field.role }} · {{ field.signingParty === 'receiver' ? t('ui.send.signatureModal.receiver') : t('ui.send.signatureModal.sender') }}</span>
             </span>
-            <Button text rounded size="small" severity="danger" :aria-label="t('ui.send.signature.remove')" :disabled="state.readonly" @click="state.signatureFields.splice(index, 1)">
-              <template #icon><Trash2 :size="16" /></template>
+            <Button text rounded severity="danger" :aria-label="t('ui.send.signature.remove')" :disabled="state.readonly" @click="state.signatureFields.splice(index, 1)">
+              <template #icon><Trash2 :size="18" /></template>
             </Button>
           </div>
           <p v-if="state.signatureFields.length === 0" class="text-ink-muted">{{ t('ui.send.signature.empty') }}</p>

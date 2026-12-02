@@ -6,8 +6,8 @@ import AssignmentFile, { AssignmentRules } from "./documents/assignmentFile";
 import DocumentRecord from "./documents/documentRecord";
 import Sftp from "src/services/node/Sftp";
 import Files from "src/services/node/Files";
-import { FilesLsDirResponse } from "app/src-electron/service/Files";
-import { SftpLsDirResponse } from "app/src-electron/service/SftpConnector";
+import type { FilesLsDirResponse } from "app/src-electron/service/Files";
+import type { SftpLsDirResponse } from "app/src-electron/service/SftpConnector";
 import { SendDocReceiverReq } from "./receivers/receiverRecord";
 
 export interface ReceiverSource {
