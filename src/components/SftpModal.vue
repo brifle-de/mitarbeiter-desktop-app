@@ -51,7 +51,7 @@
 
 import { defineComponent, PropType, Ref, ref } from 'vue';
 import Sftp from 'src/services/node/Sftp';
-import { SftpConnection } from 'app/src-electron/service/SftpConnector';
+import type { SftpConnection } from 'app/src-electron/service/SftpConnector';
 import LoadingSpinner from 'src/components/LoadingSpinner.vue';
 import Dialog from 'openvue/dialog';
 import Button from 'openvue/button';

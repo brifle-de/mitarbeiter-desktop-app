@@ -14,6 +14,7 @@ import { ContextBridge, IpcRenderer } from "electron";
             getUpdateStatus: () => ipcRenderer.invoke('electron:getUpdateStatus'),
             setUpdateChannel: (channel: UpdateChannel) => ipcRenderer.invoke('electron:setUpdateChannel', channel),
             checkForUpdates: () => ipcRenderer.invoke('electron:checkForUpdates'),
+            setTitleBarOverlay: (color: string, symbolColor: string) => ipcRenderer.invoke('electron:setTitleBarOverlay', color, symbolColor),
         })
     }
 
@@ -27,4 +28,5 @@ import { ContextBridge, IpcRenderer } from "electron";
     getUpdateStatus: () => Promise<UpdateStatus>;
     setUpdateChannel: (channel: UpdateChannel) => Promise<UpdateStatus>;
     checkForUpdates: () => Promise<UpdateStatus>;
+    setTitleBarOverlay: (color: string, symbolColor: string) => Promise<void>;
 }

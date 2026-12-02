@@ -84,7 +84,7 @@ export function analyseAddress(ocrService: OcrService, imageString: string): Pro
       addressCountry: 'DE',
       addressPostcode: address.receiverAddress.postalCode,
     };
-    return [{ type: 'receiver_record', data: receiverRecord } as RecommendationRecord];
+    return [{ type: 'receiver_record' as const, data: receiverRecord }];
   }).catch((error) => {
     console.error('Error performing OCR:', error);
     return [];
