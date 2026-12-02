@@ -1,4 +1,4 @@
-import { FilePickerOpts, FilesLsDirResponse } from "app/src-electron/service/Files";
+import type { FilePickerOpts, FilesLsDirResponse } from "app/src-electron/service/Files";
 
 export default class Files {
     /**

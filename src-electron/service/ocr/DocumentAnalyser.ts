@@ -6,7 +6,7 @@ export default class DocumentAnalyser{
     private language: string = "de";
 
     constructor(language: string = "de") {
-        this.documentConfig = DocumentConfigData as DocumentConfig;
+        this.documentConfig = DocumentConfigData;
         this.language = language;
     }
 

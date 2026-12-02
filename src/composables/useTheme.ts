@@ -9,6 +9,15 @@ const media = typeof window !== 'undefined' ? window.matchMedia('(prefers-color-
 function apply() {
   const dark = choice.value === 'dark' || (choice.value === 'system' && !!media?.matches);
   document.documentElement.classList.toggle('app-dark', dark);
+  syncWindowButtons();
+}
+
+/** Windows/Linux draw the window buttons themselves: give them the title bar colours of the current theme. */
+function syncWindowButtons() {
+  const style = getComputedStyle(document.documentElement);
+  const color = style.getPropertyValue('--bg-marke-stark').trim();
+  const symbolColor = style.getPropertyValue('--text-auf-marke-stark').trim();
+  if (color && symbolColor) void window.electronApi?.setTitleBarOverlay?.(color, symbolColor).catch(() => {});
 }
 
 /** Reads the saved choice and follows the OS while it is "system". Call once before mounting. */

@@ -11,9 +11,9 @@
       <li v-for="account in availableAccounts" :key="account.id">
         <button
           class="flex w-full items-center gap-4 rounded-[12px] border bg-flaeche px-5 py-4 text-left transition-colors hover:border-line-brand disabled:cursor-wait"
-          :class="selectedAccount === account.id ? 'border-line-brand' : 'border-line'"
-          :disabled="isLoading"
-          @click="selectAccount(account.id)"
+          :class="switching === account.id ? 'border-line-brand' : 'border-line'"
+          :disabled="!!switching"
+          @click="void switchTo(account.id)"
         >
           <span class="ma-text-strong flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-mint text-brand-ink">{{ initials(account.name) }}</span>
           <span class="flex min-w-0 flex-1 flex-col gap-0.5">
@@ -21,7 +21,7 @@
             <span class="ma-small truncate text-ink-muted">{{ subline(account) }}</span>
           </span>
           <StatusTag :type="envTag(account.apiEnv)" :label="t(`ui.shell.account.environment.${account.apiEnv}`)" />
-          <ProgressSpinner v-if="isLoading && selectedAccount === account.id" style="width: 20px; height: 20px" stroke-width="6" :aria-label="t('ui.access.accounts.connecting')" />
+          <ProgressSpinner v-if="switching === account.id" style="width: 20px; height: 20px" stroke-width="6" :aria-label="t('ui.access.accounts.connecting')" />
           <ChevronRight v-else :size="20" class="shrink-0 text-ink-muted" />
         </button>
       </li>
@@ -42,8 +42,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue';
-import { useRouter } from 'vue-router';
+import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { ChevronRight, Plus, Upload } from 'lucide-vue-next';
 import Button from 'openvue/button';
@@ -52,27 +51,16 @@ import EmptyState from 'components/ui/EmptyState.vue';
 import Pigeon from 'components/ui/Pigeon.vue';
 import StatusTag, { type StatusType } from 'components/ui/StatusTag.vue';
 import { useEncryptedStore } from 'src/stores/encrypted-store';
-import { useSessionStore } from 'src/stores/session-store';
+import { useAccountSwitch } from 'src/composables/useAccountSwitch';
 import { AccountData, ApiEndpoints, ApiEnvironment } from 'app/src-electron/models/EncryptedStore';
 
 const { t } = useI18n();
-const router = useRouter();
 const encryptedStore = useEncryptedStore();
-const sessionStore = useSessionStore();
-const selectedAccount = ref<string | null>(null);
-const isLoading = ref<boolean>(false);
+// logs in first (bounded, see services/accountLogin) and says why when it fails
+const { switching, switchTo } = useAccountSwitch();
 
 // accounts are decrypted one by one after unlocking, so read them reactively from the store
 const availableAccounts = computed<AccountData[]>(() => encryptedStore.accounts);
-
-function selectAccount(accountId: string) {
-  isLoading.value = true;
-  selectedAccount.value = accountId;
-  sessionStore.setSelectedAccountId(accountId);
-  void router.push({ path: '/' }).finally(() => {
-    isLoading.value = false;
-  });
-}
 
 function initials(name: string): string {
   const words = name.split(/[\s–-]+/).filter((w) => /\p{L}|\d/u.test(w[0] ?? ''));
