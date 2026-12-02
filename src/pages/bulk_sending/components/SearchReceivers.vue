@@ -79,6 +79,7 @@ import KpiCard from 'components/ui/KpiCard.vue';
 import StatusTag from 'components/ui/StatusTag.vue';
 import TableCard from './ui/TableCard.vue';
 import { useNotify } from 'src/composables/useNotify';
+import { formatIdList } from '../util/receivers/idList';
 
 export default defineComponent({
   name: 'SearchReceivers',
@@ -135,12 +136,12 @@ export default defineComponent({
                 Logger.error(e);
             });
         },
-        async checkFoxExistenceChunk(checkForIds: string[], receiverIdMap: Map<string, {req: ReceiverRequest, original: ReceiverRecord}>) {
+        async checkFoxExistenceChunk(checkForIds: string[], receiverIdMap: Map<string, {req: ReceiverRequest, original: ReceiverRecord}>, problems: { missing: Set<string>, failed: Set<string> }) {
             
             return Promise.all(
                 checkForIds
                 .sort() // keep consistent order
-                .map(id => {
+                .map(async (id) => {
                 const preparedId = this.ignoreLeadingZeros(id);
                 // check if the id is in the receiverIdMap
                 Logger.debug("Checking ID: " + preparedId);
@@ -164,19 +165,28 @@ export default defineComponent({
                         });
                     } else {
                         Logger.debug("No record found for ID: " + preparedId);
-                        // notification
-                        this.notify.error(this.t('ui.bulk.errors.checkReceiverId', { id: preparedId }));
+                        // reported once for the whole check (notifyCheckProblems)
+                        problems.failed.add(preparedId);
                         this.userExistenceStatus.set(preparedId, false);
                         this.totalChecked++;                       
                     }
                 } else {
                     Logger.debug("No receiver found for ID: " + preparedId);
-                    // notification
-                    this.notify.error(this.t('ui.bulk.errors.noReceiverForId', { id: preparedId }));
+                    // reported once for the whole check (notifyCheckProblems)
+                    problems.missing.add(preparedId);
                     this.userExistenceStatus.set(preparedId, false);
                     this.totalChecked++;                      
                 }
             })); 
+        },
+        /** One toast per kind of problem instead of one per ID (a large import made dozens that covered the footer). */
+        notifyCheckProblems(problems: { missing: Set<string>, failed: Set<string> }) {
+            if (problems.missing.size > 0) {
+                this.notify.error(this.t('ui.bulk.errors.noReceiverForIds', { count: problems.missing.size }, problems.missing.size), { detail: formatIdList(problems.missing), copyText: `${this.t('ui.bulk.errors.noReceiverForIds', { count: problems.missing.size }, problems.missing.size)}: ${[...problems.missing].join(', ')}` });
+            }
+            if (problems.failed.size > 0) {
+                this.notify.error(this.t('ui.bulk.errors.checkReceiverIds', { count: problems.failed.size }, problems.failed.size), { detail: formatIdList(problems.failed), copyText: `${this.t('ui.bulk.errors.checkReceiverIds', { count: problems.failed.size }, problems.failed.size)}: ${[...problems.failed].join(', ')}` });
+            }
         },
         ignoreLeadingZeros(id: string) : string {
             return id.replace(/^0+/, '');
@@ -220,6 +230,7 @@ export default defineComponent({
             Logger.debug("Found IDs to check: " + checkForIds.join(', '));
             Logger.debug("Status check for " + this.totalChecking + " receivers.");
             Logger.debug("Status: " + this.totalChecked + " / " + this.totalChecking);      
+            const problems = { missing: new Set<string>(), failed: new Set<string>() };
             const checkChunks = [];
             Logger.debug("Creating chunks of size " + chunkSize); 
             for (let i = 0; i < checkForIds.length; i += chunkSize) {
@@ -233,12 +244,13 @@ export default defineComponent({
             
                 // check if the id is in the receiverIdMap
                 Logger.debug("Checking for Chunk : " + (chunkIndex + 1) + " with IDs: " + chunkIds.join(', '));
-                await this.checkFoxExistenceChunk(chunkIds, receiverIdMap).catch((e) => {
+                await this.checkFoxExistenceChunk(chunkIds, receiverIdMap, problems).catch((e) => {
                     Logger.error("Error checking chunk " + (chunkIndex + 1) + ": " + e);
                 });                
                 // wait for a short time to avoid rate limiting
                 await new Promise(resolve => setTimeout(resolve, chunkBatchDelay));
             }
+            this.notifyCheckProblems(problems);
             // update table
             Logger.debug("All checks done. Preparing sendDocsRecords...");            
             this.sendDocsRecords = this.documentRecords.map(record => {

@@ -1,15 +1,17 @@
 
 import {  ipcMain } from 'electron'
-import { ApiV1, CreateSignatureReferenceRequest, CreateSignatureReferenceResponse, ErrorResponse, InboxFilter, LoginRequest, OutboxFilter, ParsedAddressResponse, PreviewPaperMailRequest, ReceiverRequest, SendContentRequest } from '@brifle/brifle-sdk'
+import { ApiV1, CreateSignatureReferenceRequest, CreateSignatureReferenceResponse, InboxFilter, LoginRequest, OutboxFilter, ParsedAddressResponse, PreviewPaperMailRequest, ReceiverRequest, SendContentRequest } from '@brifle/brifle-sdk'
 import { ApiResponse } from '@brifle/brifle-sdk'
 import LogService from 'app/src-electron/service/LogService'
 import { LogLevel } from 'app/src-electron/log/types'
+import { decodeBinaryErrorBodies, passError } from './sdkErrors'
 
 export default class BrifleRoutes{
 
     readonly apiMap: Map<string, ApiV1> = new Map()
 
     registerRoutes(){          
+        decodeBinaryErrorBodies()
 
         ipcMain.handle('brifle:newSession', async (event, endpoint: string) => {
             const api = new ApiV1(endpoint)
@@ -107,6 +109,7 @@ export default class BrifleRoutes{
             if (!api) throw new Error('API not found')
             const response = api.content().createCoverLetter(tenantId, name, content, options.description)
             .then(res => {
+                const failed = passError<string>(res); if (failed) return failed;
                 console.log('Cover letter created successfully:', res);
                 return ApiResponse.success(res.data as unknown as string);
             })
@@ -118,6 +121,7 @@ export default class BrifleRoutes{
             if (!api) throw new Error('API not found')
             const response = api.content().deleteCoverLetter(tenantId, name)
             .then(res => {
+                const failed = passError<string>(res); if (failed) return failed;
                 return ApiResponse.success(res.data as unknown as string);
             })
             return await this.castToResponse(response)
@@ -129,11 +133,12 @@ export default class BrifleRoutes{
             if (!api) throw new Error('API not found')
             const response = api.signature().createSignatureReference(tenantId, referenceData)
             .then(res => {
+                const failed = passError<CreateSignatureReferenceResponse>(res); if (failed) return failed;
                 return ApiResponse.success(res.data as unknown as CreateSignatureReferenceResponse);
             })
             .catch(err => {
                 console.error('Error creating signature reference:', err);
-                return ApiResponse.error(err.data as unknown as ErrorResponse);
+                return ApiResponse.error(err.data);
             });
             return await this.castToResponse(response)
         })
@@ -143,6 +148,7 @@ export default class BrifleRoutes{
             if (!api) throw new Error('API not found')
             const response = api.content().getDeliveryCertificate(contentId)
             .then(res => {
+                const failed = passError<string>(res); if (failed) return failed;
                 return ApiResponse.success(res.data as unknown as string);
             })
             return await this.castToResponse(response)
@@ -153,6 +159,7 @@ export default class BrifleRoutes{
             if (!api) throw new Error('API not found')
             const response = api.content().getDeliveryStatus(contentId)
             .then(res => {
+                const failed = passError<string>(res); if (failed) return failed;
                 return ApiResponse.success(res.data as unknown as string);
             })
             return await this.castToResponse(response)
@@ -163,16 +170,15 @@ export default class BrifleRoutes{
             if (!api) throw new Error('API not found')
             const response = api.content().getPaperMailPreview(tenantId, previewRequest)
             .then(res => {
-                const buffer : ArrayBuffer = res.data as unknown as ArrayBuffer;           
-                    // blob to base64 conversion
-                
-                const base64String = btoa(new Uint8Array(buffer).reduce((data, byte) => data + String.fromCharCode(byte), ''));
+                const failed = passError<string>(res); if (failed) return failed;
+                // the PDF arrives as a Buffer (responseType arraybuffer in Node)
+                const base64String = Buffer.from(res.data as unknown as ArrayBuffer).toString('base64');
                 return ApiResponse.success(base64String);
                
             })
             .catch(err => {
                 console.error('Error previewing paper mail:', err);
-                return ApiResponse.error(err.data as unknown as ErrorResponse);
+                return ApiResponse.error(err.data);
             })
             return await this.castToResponse(response)
         })
@@ -182,11 +188,12 @@ export default class BrifleRoutes{
             if (!api) throw new Error('API not found')
             const response = api.address().parseAddress({address: addressString})
             .then(res => {
+                const failed = passError<ParsedAddressResponse>(res); if (failed) return failed;
                 return ApiResponse.success(res.data as unknown as ParsedAddressResponse);
             })
             .catch(err => {
                 console.error('Error parsing postal address:', err);
-                return ApiResponse.error(err.data as unknown as ErrorResponse);
+                return ApiResponse.error(err.data);
             })
             return await this.castToResponse(response)
         })
@@ -205,11 +212,14 @@ export default class BrifleRoutes{
                 isSuccess: res.isSuccess,
                 isError: res.isError,
             }
-        }).catch((err) => {
+        }).catch((err: unknown) => {
+            const message = err instanceof Error ? err.message : String(err)
             LogService.writeLog({
                 level: LogLevel.ERROR,
-                message: 'Error in API call: ' + err.message,
+                message: 'Error in API call: ' + message,
             });
+            // answer with an error instead of undefined, so the UI can show the reason
+            return { data: undefined, error: { code: 50000, message, status: 500 }, isSuccess: false, isError: true }
         });
     }
 

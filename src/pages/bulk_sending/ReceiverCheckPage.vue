@@ -21,8 +21,8 @@
                 <li v-for="file in files" :key="file.name + 'file_names'" class="flex items-center gap-3 rounded-[10px] border border-line px-4 py-2.5">
                     <FileText :size="18" class="shrink-0 text-icon-brand" />
                     <span class="min-w-0 flex-1 truncate">{{ file.name }}</span>
-                    <Button text rounded severity="danger" size="small" :aria-label="t('ui.bulk.check.removeFile')" @click="files.splice(files.indexOf(file), 1)">
-                        <template #icon><Trash2 :size="16" /></template>
+                    <Button text rounded severity="danger" :aria-label="t('ui.bulk.check.removeFile')" @click="files.splice(files.indexOf(file), 1)">
+                        <template #icon><Trash2 :size="18" /></template>
                     </Button>
                 </li>
             </ul>
@@ -57,8 +57,8 @@
                 <li v-for="filePath in sftpFilePaths" :key="filePath + 'file_paths'" class="flex items-center gap-3 rounded-[10px] border border-line px-4 py-2.5">
                     <FileText :size="18" class="shrink-0 text-icon-brand" />
                     <span class="min-w-0 flex-1 truncate" :title="filePath">{{ filePath }}</span>
-                    <Button text rounded severity="danger" size="small" :aria-label="t('ui.bulk.check.removeFile')" @click="sftpFilePaths.splice(sftpFilePaths.indexOf(filePath), 1)">
-                        <template #icon><Trash2 :size="16" /></template>
+                    <Button text rounded severity="danger" :aria-label="t('ui.bulk.check.removeFile')" @click="sftpFilePaths.splice(sftpFilePaths.indexOf(filePath), 1)">
+                        <template #icon><Trash2 :size="18" /></template>
                     </Button>
                 </li>
             </ul>

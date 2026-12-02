@@ -15,6 +15,13 @@ export default class ElectronRoutes{
         ipcMain.handle('electron:getPlatform', async () => {            
             return process.platform
         })        
+        // the window buttons (titleBarOverlay, Windows/Linux) follow the app theme
+        ipcMain.handle('electron:setTitleBarOverlay', (event, color: unknown, symbolColor: unknown) => {
+            const hex = /^#[0-9a-fA-F]{6}$/;
+            if (process.platform === 'darwin' || typeof color !== 'string' || typeof symbolColor !== 'string') return;
+            if (!hex.test(color) || !hex.test(symbolColor)) return;
+            BrowserWindow.fromWebContents(event.sender)?.setTitleBarOverlay({ color, symbolColor });
+        })
         ipcMain.handle('electron:getAppVersion', async () => {  
             return app.getVersion()
         })

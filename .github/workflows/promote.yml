@@ -139,7 +139,8 @@ jobs:
           # gh uploads the files to a draft and publishes it once all are there,
           # so installed apps never see a release with missing files.
           if ! gh release view "$VERSION" >/dev/null 2>&1; then
-            gh release create "$VERSION" out/* --verify-tag --generate-notes --title "$VERSION" \
+            mapfile -t FILES < <(find out -maxdepth 1 -type f | sort)
+            gh release create "$VERSION" "${FILES[@]}" --verify-tag --generate-notes --title "$VERSION" \
               --latest="$IS_NEWEST"
           fi
           {

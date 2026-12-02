@@ -6,7 +6,8 @@
       <SettingsNav v-if="section === 'settings'" />
       <main class="flex min-w-0 flex-1 flex-col overflow-hidden">
         <router-view v-slot="{ Component }">
-          <component :is="Component" />
+          <!-- keyed by account: switching in the title bar reloads the page for the new account -->
+          <component :is="Component" :key="sessionStore.selectedAccountId ?? ''" />
         </router-view>
       </main>
     </div>
